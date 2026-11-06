@@ -9,3 +9,6 @@ __pycache__/
 *.fif
 *.npy
 *.edf
+
+# Testing code
+scratch.py
