@@ -39,7 +39,7 @@ epochs_crop = epochs.copy().crop(tmin=0.5, tmax=2.5)
 X = epochs_crop.get_data(copy=False)  # shape (epochs, channels, times) = (45, 64, 321)
 y = epochs_crop.events[:, 2]          # label of each epoch: 0 = left, 1 = right
 
-print(np.bincount(y))  # number of left and right epochs, should be 23 and 22
+print(np.bincount(y))  # number of left and right epochs, 23 and 22 for subject 1
 
 # CSP learns 4 spatial filters from the training epochs and turns each epoch
 # into 4 numbers, the log-variance of each filtered signal. LDA then
