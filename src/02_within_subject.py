@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import mne
 import numpy as np
 from mne.datasets import eegbci
@@ -8,8 +11,10 @@ from sklearn.pipeline import Pipeline
 
 mne.set_log_level("WARNING")  # only show MNE warnings and errors
 
+subject = 1  # 7 has the highest accuracy of the first 20
+
 # Same loading steps as in 01_explore_signal.py
-paths = eegbci.load_data(subjects=[1], runs=[4, 8, 12])
+paths = eegbci.load_data(subjects=[subject], runs=[4, 8, 12])
 raw_objects = [mne.io.read_raw_edf(path, preload=True) for path in paths]
 raw = mne.concatenate_raws(raw_objects)
 eegbci.standardize(raw)
@@ -53,3 +58,11 @@ scores = cross_val_score(clf, X, y, cv=cv)
 
 print(f"Mean accuracy: {scores.mean():.2f} +/- {scores.std():.2f} "
       f"over {len(scores)} folds (chance level: 0.50)")
+
+# Fit on all epochs, only to plot the patterns (not used for the score)
+csp.fit(X, y)
+fig = csp.plot_patterns(epochs.info, components=range(4))
+
+Path("figures").mkdir(exist_ok=True)
+fig.savefig(f"figures/csp_patterns_s{subject}.png", dpi=150)
+plt.show()
